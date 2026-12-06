@@ -42,6 +42,12 @@ export default function LinkedProp({
   if (drow?.list) {
     try {
       _meta.list = JSON.parse(drow.list);
+      if (_meta.list.length && types.length === 1) {
+        const mgr = $p.md.mgr_by_class_name(types[0]);
+        if (mgr) {
+          _meta.list = _meta.list.map(v => mgr.get(v));
+        }
+      }
       oselect = true;
     } catch (e) {
       delete _meta.list;
